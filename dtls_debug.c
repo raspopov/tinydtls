@@ -247,7 +247,7 @@ dsrv_print_addr(const session_t *addr, char *buf, size_t len) {
 #endif /* ! HAVE_INET_NTOP */
 }
 
-#if !defined(WITH_CONTIKI) && !defined(_MSC_VER)
+#if !defined(WITH_CONTIKI)
 
 static void
 dtls_logging_handler(log_t level, const char *message) {
