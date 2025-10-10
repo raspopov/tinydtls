@@ -58,6 +58,7 @@ jobs:
         cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
     - name: compile
       run: |
+        cd build_test
         cmake --build .
 
   build-macos-cmake:
@@ -76,6 +77,7 @@ jobs:
         cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
     - name: compile
       run: |
+        cd build_test
         cmake --build .
 
   build-windows:
@@ -91,4 +93,5 @@ jobs:
         cmake -G "Unix Makefiles" -DWARNING_TO_ERROR=ON ..
     - name: compile
       run: |
+        cd build_test
         cmake --build .
