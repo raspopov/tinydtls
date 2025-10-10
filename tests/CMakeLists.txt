@@ -23,6 +23,9 @@ cmake_minimum_required(VERSION 3.10)
 
 project(tinydtls-tests)
 
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
 add_executable(dtls-server dtls-server.c dtls_ciphers_util.c)
 target_link_libraries(dtls-server PRIVATE tinydtls $<$<BOOL:${WIN32}>:Ws2_32>)
 target_compile_options(dtls-server PRIVATE -Wall -DTEST_INCLUDE -DDTLSv12 -DWITH_SHA256
