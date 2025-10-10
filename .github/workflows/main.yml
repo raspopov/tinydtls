@@ -115,7 +115,7 @@ jobs:
       run: |
         cmake -E make_directory build_test
         cd build_test
-        cmake -G "Unix Makefiles" "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT\scripts\buildsystems\vcpkg.cmake" -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
+        cmake ${{ steps.vcpkg.outputs.vcpkg-cmake-config }} -G "Unix Makefiles" -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
     - name: compile
       run: |
         cd build_test
