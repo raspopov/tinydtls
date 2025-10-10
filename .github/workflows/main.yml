@@ -26,16 +26,11 @@ jobs:
     steps:
     - name: checkout
       uses: actions/checkout@v3
-    - name: cache
-      uses: actions/cache@v4
-      with:
-        path: /var/cache/apt/archives
-        key: ${{ runner.os }}-apt-${{ hashFiles('**/packages.txt') }}
-        restore-keys: ${{ runner.os }}-apt-
     - name: setup
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libcunit1-dev libtool libtool-bin exuberant-ctags valgrind
+      uses: awalsh128/cache-apt-pkgs-action@latest
+      with:
+        packages: libcunit1-dev libtool libtool-bin exuberant-ctags valgrind
+        version: 1.0
     - name: configure
       run: |
         # mkdir build-${{matrix.CC}}
@@ -60,9 +55,10 @@ jobs:
     - name: checkout
       uses: actions/checkout@v3
     - name: setup
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libcunit1-dev
+      uses: awalsh128/cache-apt-pkgs-action@latest
+      with:
+        packages: libcunit1-dev
+        version: 1.0
     - name: configure
       run: |
         cmake -E make_directory build_test
@@ -108,11 +104,13 @@ jobs:
     steps:
     - name: checkout
       uses: actions/checkout@v3
-    - name: cache
-      uses: lukka/run-vcpkg@v11
     - name: setup
-      run: |
-        vcpkg install cunit
+      uses: johnwason/vcpkg-action@v7
+      with:
+        pkgs: cunit
+        triplet: x64-windows-release
+        cache-key: ${{ matrix.config.os }}
+        token: ${{ github.token }}
     - name: configure
       run: |
         cmake -E make_directory build_test
