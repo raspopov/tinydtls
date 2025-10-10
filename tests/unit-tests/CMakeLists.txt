@@ -10,7 +10,7 @@ add_executable(testdriver
     test_ecc.c
     test_prf.c)
 
-target_link_libraries(testdriver PRIVATE tinydtls cunit)
+target_link_libraries(testdriver PRIVATE tinydtls CUnit::cunit)
 if(${WARNING_TO_ERROR})
     target_compile_options(dtls-server PRIVATE $<IF:$<BOOL:${MSVC}>,-WX,-Werror>)
 endif()
