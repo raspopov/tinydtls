@@ -60,6 +60,10 @@ jobs:
       run: |
         cd build_test
         cmake --build .
+    - name: test
+      run: |
+        cd build_test
+        ctest --verbose
 
   build-macos-cmake:
     name: Build for macOS using CMake
@@ -79,6 +83,10 @@ jobs:
       run: |
         cd build_test
         cmake --build .
+    - name: test
+      run: |
+        cd build_test
+        ctest --verbose
 
   build-windows:
     name: Build for Windows using CMake
