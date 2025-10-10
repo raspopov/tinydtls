@@ -47,59 +47,18 @@ jobs:
         libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/unit-tests/testdriver
         libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/ccm-test
 
-  build-linux-cmake:
-    name: Build for Linux using CMake
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: checkout
-      uses: actions/checkout@v3
-    - name: setup
-      uses: awalsh128/cache-apt-pkgs-action@latest
-      with:
-        packages: libcunit1-dev
-        version: 1.0
-    - name: configure
-      run: |
-        cmake -E make_directory build_test
-        cd build_test
-        cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
-    - name: compile
-      run: |
-        cd build_test
-        cmake --build .
-    - name: test
-      run: |
-        cd build_test
-        ctest --verbose
-
-  build-macos-cmake:
-    name: Build for macOS using CMake
-    runs-on: macos-latest
-
-    steps:
-    - name: checkout
-      uses: actions/checkout@v3
-    - name: setup
-      run: |
-        brew install cunit
-    - name: configure
-      run: |
-        cmake -E make_directory build_test
-        cd build_test
-        cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
-    - name: compile
-      run: |
-        cd build_test
-        cmake --build .
-    - name: test
-      run: |
-        cd build_test
-        ctest --verbose
-
-  build-windows:
-    name: Build for Windows using CMake
-    runs-on: windows-latest
+  build-cmake:
+    name: Build using CMake
+    runs-on: ${{ matrix.config.os }}
+    strategy:
+      matrix:
+        config:
+        - os: ubuntu-latest
+          vcpkg_triplet: x64-linux-release
+        - os: macos-latest
+          vcpkg_triplet: x64-osx-release
+        - os: windows-latest
+          vcpkg_triplet: x64-windows-release
 
     steps:
     - name: checkout
@@ -109,7 +68,7 @@ jobs:
       id: vcpkg
       with:
         pkgs: cunit
-        triplet: x64-windows-release
+        triplet: ${{ matrix.config.vcpkg_triplet }}
         cache-key: ${{ matrix.config.os }}
         token: ${{ github.token }}
     - name: configure
