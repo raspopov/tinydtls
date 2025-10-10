@@ -108,6 +108,8 @@ jobs:
     steps:
     - name: checkout
       uses: actions/checkout@v3
+    - name: cache
+      uses: lukka/run-vcpkg@v11
     - name: setup
       run: |
         vcpkg install cunit
