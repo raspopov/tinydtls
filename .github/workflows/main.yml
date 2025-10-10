@@ -55,7 +55,7 @@ jobs:
         config:
         - os: ubuntu-latest
           vcpkg_triplet: x64-linux-release
-        - os: macos-latest
+        - os: macos-latest-large
           vcpkg_triplet: x64-osx-release
         - os: windows-latest
           vcpkg_triplet: x64-windows-release
