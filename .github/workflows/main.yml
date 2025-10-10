@@ -22,34 +22,43 @@ jobs:
     strategy:
       matrix:
         CC: ["gcc", "clang" ]
+
     steps:
-      - uses: actions/checkout@v3
-      - name: setup
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libcunit1-dev libtool libtool-bin exuberant-ctags valgrind
-      - name: configure
-        run: |
-          # mkdir build-${{matrix.CC}}
-          # cd build-${{matrix.CC}}
-          $GITHUB_WORKSPACE/autogen.sh
-          $GITHUB_WORKSPACE/configure --enable-tests
-      - name: compile
-        run: |
-          # cd build-${{matrix.CC}}
-          make EXTRA_CFLAGS=-Werror
-      - name: tests
-        run: |
-          # cd build-${{matrix.CC}}
-          libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/unit-tests/testdriver
-          libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/ccm-test
+    - name: checkout
+      uses: actions/checkout@v3
+    - name: cache
+      uses: actions/cache@v4
+      with:
+        path: /var/cache/apt/archives
+        key: ${{ runner.os }}-apt-${{ hashFiles('**/packages.txt') }}
+        restore-keys: ${{ runner.os }}-apt-
+    - name: setup
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libcunit1-dev libtool libtool-bin exuberant-ctags valgrind
+    - name: configure
+      run: |
+        # mkdir build-${{matrix.CC}}
+        # cd build-${{matrix.CC}}
+        $GITHUB_WORKSPACE/autogen.sh
+        $GITHUB_WORKSPACE/configure --enable-tests
+    - name: compile
+      run: |
+        # cd build-${{matrix.CC}}
+        make EXTRA_CFLAGS=-Werror
+    - name: tests
+      run: |
+        # cd build-${{matrix.CC}}
+        libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/unit-tests/testdriver
+        libtool --mode=execute valgrind --track-origins=yes --leak-check=yes --show-reachable=yes --error-exitcode=123 --quiet tests/ccm-test
 
   build-linux-cmake:
     name: Build for Linux using CMake
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - name: checkout
+      uses: actions/checkout@v3
     - name: setup
       run: |
         sudo apt-get update
@@ -73,7 +82,8 @@ jobs:
     runs-on: macos-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - name: checkout
+      uses: actions/checkout@v3
     - name: setup
       run: |
         brew install cunit
@@ -96,7 +106,8 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - name: checkout
+      uses: actions/checkout@v3
     - name: setup
       run: |
         vcpkg install cunit
@@ -109,3 +120,7 @@ jobs:
       run: |
         cd build_test
         cmake --build .
+    - name: test
+      run: |
+        cd build_test
+        ctest --verbose
