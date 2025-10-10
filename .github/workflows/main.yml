@@ -48,23 +48,34 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Build tinydtls
+    - name: setup
+      run: |
+        sudo apt-get update && sudo apt-get install -y libcunit1-dev
+    - name: configure
       run: |
         cmake -E make_directory build_test
         cd build_test
         cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
+    - name: compile
+      run: |
         cmake --build .
+
   build-macos-cmake:
     name: Build for macOS using CMake
     runs-on: macos-latest
 
     steps:
     - uses: actions/checkout@v3
-    - name: Build tinydtls
+    - name: setup
+      run: |
+        brew install cunit
+    - name: configure
       run: |
         cmake -E make_directory build_test
         cd build_test
         cmake -DWARNING_TO_ERROR=ON -Dmake_tests=ON ..
+    - name: compile
+      run: |
         cmake --build .
 
   build-windows:
@@ -73,9 +84,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Build tinydtls
+    - name: configure
       run: |
         cmake -E make_directory build_test
         cd build_test
         cmake -G "Unix Makefiles" -DWARNING_TO_ERROR=ON ..
+    - name: compile
+      run: |
         cmake --build .
